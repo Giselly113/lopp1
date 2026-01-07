@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Detalhes do Imóvel — Llopes Imóveis</title>
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+:root {
+  --primary:#000000;
+  --accent:#000000;
+  --success:#00c61e;
+  --danger:#dc3545;
+  --bg:#f7f9fb;
+  --card:#ffffff;
+  --muted:#001848;
+  --shadow:0 10px 30px rgb(0, 0, 0);
+  --radius:12px;
+  --btn-padding:12px 14px;
+  --max-width:1200px;
+}
+
+/* RESET / GLOBAL */
+*{box-sizing:border-box}
+html, body{height:100%; margin:0; font-family:"Nunito",system-ui; background:var(--bg); color:#000}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+  height: 65vh;
+  min-height: 420px;
+  background: url("https://i.postimg.cc/FKFTCxhb/Chat-GPT-Image-6-de-jan-de-2026-13-12-59.png") center/cover no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 1;
+}
+.hero-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  z-index: 2;
+  padding-top: 80px;
+}
+.hero-text { text-align:center; color:#fff; }
+.hero-text h2 { font-size:2.5rem; line-height:1.25; font-weight:800; }
+.hero-text p { font-size:1.15rem; line-height:1.45; }
+
+/* Responsividade Hero */
+@media (max-width: 992px) {
+  .hero-text h2 { font-size:2rem; }
+  .hero-text p { font-size:1.05rem; }
+}
+@media (max-width: 768px) {
+  .hero-content { padding-top: 40px; }
+  .hero-text h2 { font-size:1.65rem; }
+  .hero-text p { font-size:0.98rem; }
+}
+@media (max-width: 480px) {
+  .hero-text h2 { font-size:1.45rem; }
+  .hero-text p { font-size:0.9rem; }
+}
+
+/* =========================
+   LOGO CENTRAL FIXA
+========================= */
+.brand-center {
+  position: fixed;
+  left: 16px;
+  top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+  z-index: 9999;
+  animation: logoSoftGlow 0.9s ease-out forwards;
+}
+.brand-center img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: contain;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25), inset 0 0 0 2px rgba(255,255,255,0.6);
+}
+@keyframes logoSoftGlow {
+  0% { box-shadow: 0 0 0 rgba(255,255,255,0), 0 8px 24px rgba(0,0,0,0.18);}
+  100% { box-shadow: 0 0 18px rgba(255,255,255,0.35), 0 8px 24px rgba(0,0,0,0.18);}
+}
+@media(max-width:768px){ .brand-center{left:10px;top:8px;} .brand-center img{width:94px;height:94px;} }
+@media(max-width:480px){ .brand-center img{width:28px;height:28px;} }
+
+/* =========================
+   MENU MOBILE
+========================= */
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -260px;
+  width: 260px;
+  height: 100%;
+  background: #ffffff;
+  box-shadow: -4px 0 12px rgba(0,0,0,.1);
+  padding: 80px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  transition: right .3s ease;
+  z-index: 9999;
+}
+.side-menu.show { right:0; }
+.side-menu a { font-size:18px; font-weight:600; color:#1f2937; padding:12px 16px; border-radius:8px; transition: background .2s ease; }
+.side-menu a:hover { background:#f0f4ff; }
+
+.menu-overlay { position:fixed; inset:0; background:rgba(0,0,0,.45); opacity:0; pointer-events:none; transition:opacity .3s ease; z-index:9997; }
+.menu-overlay.show { opacity:1; pointer-events:all; }
+.menu-toggle { position:fixed; right:18px; top:14px; font-size:34px; cursor:pointer; color:#fff; z-index:10000; }
+
+/* BARRA DE FILTROS */
+.filter-bar{ width:100%; background:#fff; padding:14px; display:flex; gap:12px; flex-wrap:wrap; border-bottom:5px solid #e2e2e2; align-items:center; }
+.f-input{ padding:10px 12px; font-size:15px; border-radius:50px; border:1px solid #d6d6d6; background:#fff; min-width:140px; flex:1; }
+.f-btn{ padding:10px 18px; background:#005acf; color:#fff; font-weight:700; border:none; border-radius:50px; cursor:pointer; transition:.2s; min-width:120px; }
+.f-btn:hover{ opacity:.92; }
+/* RESPONSIVO FILTROS */
+@media(max-width:768px){ .filter-bar{ flex-direction:column; align-items:stretch; } .f-input, .f-btn{ flex:none; width:100%; min-width:auto; } }
+
+/* MAIN / RESULTS */
+.main { max-width:1200px; margin:18px auto 60px; padding:0 20px; }
+.results-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.results{ display:grid; grid-template-columns: repeat(3,1fr); gap:18px; }
+.property-card{ background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 6px 24px rgba(0,0,0,0.06); border:1px solid #edeff2; cursor:pointer; transition:transform .18s ease, box-shadow .18s ease; display:flex; flex-direction:column; }
+.property-card:hover{ transform:translateY(-6px); box-shadow:0 12px 36px rgba(18,35,80,0.12); }
+.media-box{ width:100%; height:240px; position:relative; overflow:hidden; background:#f1f2f5; }
+.media-box img{ width:100%; height:100%; object-fit:cover; display:block; }
+.dots{ position:absolute; bottom:10px; width:100%; display:flex; justify-content:center; gap:6px; pointer-events:none; z-index:5; }
+.dots .dot{ width:7px;height:7px;border-radius:50%; background:rgba(255,255,255,0.7); box-shadow:0 1px 2px rgba(0,0,0,0.12); transition:transform .18s ease, background .18s ease; }
+.situacao{ position:absolute; top:12px; right:12px; font-size:12px; background:#01a422; color:#fff; padding:6px 10px; border-radius:10px; font-weight:800; z-index:6; box-shadow:0 4px 10px rgba(0,0,0,0.12); }
+.card-body{ padding:16px 18px 8px; display:flex; flex-direction:column; gap:8px; }
+.categoria{ color:#1358b2; font-size:13px; font-weight:800; display:block; margin-bottom:2px; }
+.card-body h4{ font-size:18px; font-weight:800; margin:0; color:#111; }
+.meta{ font-size:13px; color:#556; margin-bottom:6px; }
+.caracteristicas{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:6px; }
+.caracteristicas .item{ display:flex; align-items:center; gap:8px; font-size:13px; color:rgb(1,1,1); opacity:0.95; background:transparent; }
+.card-bottom{ padding:12px 16px 18px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid #f1f3f6; background:#fff; }
+.price{ font-size:20px; font-weight:900; color:#00c61e; text-align:right; margin-left:12px; white-space:nowrap; }
+.area-badge{ font-size:13px; color:#0b0303; background:#eef4ff; padding:6px 10px; border-radius:8px; font-weight:800; display:inline-block; margin-top:6px; margin-bottom:0; }
+
+/* RESPONSIVO */
+@media(max-width:1100px){ .results{ grid-template-columns: repeat(2, 1fr); } }
+@media(max-width:700px){ .results{ grid-template-columns: 1fr; } .media-box{ height: 200px; } }
+@media(max-width:420px){ .media-box{ height:170px; } .card-body h4{ font-size:16px; } .price{ font-size:18px; } }
+
+
+    /* FOOTER */
+.footer{
+  background:#0c44b3fc;color:#fff;
+  padding:40px 20px;margin-top:60px
+}
+.footer-container{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:40px
+}
+.footer-logo-creci img{
+  width:90px;height:90px;border-radius:50%;object-fit:cover
+}
+.footer-col h3{font-size:20px;margin-bottom:10px}
+.footer-col p{margin:4px 0;font-size:15px}
+
+.footer-btn{
+  display:inline-block;padding:10px 18px;
+  background:#0ece27;color:#fff;border-radius:6px;
+  font-weight:700;text-decoration:none
+}
+.footer-btn:hover{background:#050606}
+
+.footer-copy{
+  text-align:center;margin-top:35px;padding-top:15px;
+  border-top:1px solid #fff;font-size:14px;opacity:.7
+}
+
+@media(max-width:768px){
+  .footer-container{grid-template-columns:1fr}
+}
+/* CABEÇALHO */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  position: relative;
+  z-index: 1000;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-left .logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.header-left h1 {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0;
+  color: #000;
+}
+
+/* MENU DESKTOP */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-right a {
+  text-decoration: none;
+  font-weight: 700;
+  color: #000;
+  transition: opacity 0.2s;
+}
+.header-right a:hover {
+  opacity: 0.7;
+}
+
+/* MENU MOBILE */
+.menu-toggle {
+  display: none;
+  font-size: 32px;
+  cursor: pointer;
+  color: #000;
+}
+
+/* LATERAL MOBILE */
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -260px;
+  width: 260px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -4px 0 12px rgb(255, 254, 254);
+  padding: 80px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: right .3s ease;
+  z-index: 9999;
+}
+
+.side-menu.show {
+  right: 0;
+}
+
+.side-menu a {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  padding: 12px 16px;
+  border-radius: 8px;
+  transition: background .2s ease;
+}
+.side-menu a:hover { background: #f0f4ff; }
+
+/* OVERLAY */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(255, 255, 255);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+  z-index: 9997;
+}
+
+.menu-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* RESPONSIVO */
+@media(max-width: 992px){
+  .header-right { display: none; }
+  .menu-toggle { display: block; }
+}
+
+
+
+  </style>
+</head>
+<body>
+
+<!-- LOGO FIXA -->
+<div class="brand-center">
+  <img src="https://i.postimg.cc/RFzG4chq/Whats-App-Image-2025-12-11-at-10-59-41-removebg-preview-(2).png" alt="Llopes Imóveis">
+</div>
+
+  <nav class="header-right">
+    <a href="index.html">Início</a>
+    <a href="contato.html">Contato</a>
+      <a href="login.html">Área do corretor</a>
+  </nav>
+
+  <!-- Ícone do menu mobile -->
+  <span class="material-icons-outlined menu-toggle" id="menuToggle">subject</span>
+</header>
+
+<!-- MENU MOBILE -->
+<div class="menu-overlay" id="menuOverlay"></div>
+<nav class="side-menu" id="sideMenu">
+  <a href="index.html">Início</a>
+  <a href="contato.html">Contato</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <h2>Onde Seus Sonhos Começam a Virar Realidade!</h2>
+      <p>Encontre o imóvel ideal para você.</p>
+    </div>
+    <div class="filter-bar" role="region" aria-label="Filtro de busca">
+      <select id="tipo" class="f-input">
+        <option value="">Tipo</option>
+        <option value="venda">Comprar</option>
+        <option value="locacao">Alugar</option>
+      </select>
+      <input id="cidade" class="f-input" type="text" placeholder="Cidade ou Bairro">
+      <select id="tipo_imovel" class="f-input">
+        <option value="">Categoria</option>
+        <option value="casa">Casa</option>
+        <option value="apartamento">Apartamento</option>
+        <option value="terreno">Terreno</option>
+        <option value="chacara">Chácara</option>
+        <option value="salao">Salão</option>
+        <option value="galpao">Galpão</option>
+        <option value="area">Área</option>
+        <option value="predio">Prédio</option>
+        <option value="sitio">Sítio</option>
+        <option value="fazenda">Fazenda</option>
+        <option value="condominio">Condomínio</option>
+        <option value="loja">Loja</option>
+        <option value="comercial">Comercial</option>
+        <option value="ponto_comercial">Ponto Comercial</option>
+        <option value="sobrado">Sobrado</option>
+        <option value="investimento">Investimento</option>
+      </select>
+      <select id="faixaValor" class="f-input">
+        <option value="">Selecione o Valor</option>
+        <option value="0-10000">Até R$ 10 mil</option>
+        <option value="10000-50000">R$ 10 mil a R$ 50 mil</option>
+        <option value="50000-100000">R$ 50 mil a R$ 100 mil</option>
+        <option value="100000-200000">R$ 100 mil a R$ 200 mil</option>
+        <option value="200000-300000">R$ 200 mil a R$ 300 mil</option>
+        <option value="300000-400000">R$ 300 mil a R$ 400 mil</option>
+        <option value="400000-500000">R$ 400 mil a R$ 500 mil</option>
+        <option value="500000-750000">R$ 500 mil a R$ 750 mil</option>
+        <option value="750000-1000000">R$ 750 mil a R$ 1 milhão</option>
+        <option value="1000000-2000000">R$ 1 milhão a R$ 2 milhões</option>
+        <option value="2000000-3000000">R$ 2 milhões a R$ 3 milhões</option>
+        <option value="3000000-5000000">R$ 3 milhões a R$ 5 milhões</option>
+        <option value="5000000-7000000">R$ 5 milhões a R$ 7 milhões</option>
+        <option value="7000000-10000000">R$ 7 milhões a R$ 10 milhões</option>
+        <option value="10000000-999999999">Acima de R$ 10 milhões</option>
+      </select>
+      <button id="btnApply" class="f-btn">Buscar</button>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<main class="main" id="main">
+  <section>
+    <div class="results-header">
+      <h3 style="color:#777;margin:0">Imóveis em destaque</h3>
+      <div style="color:#777;font-size:14px">
+        Resultados: <strong id="countTotal">0</strong>
+      </div>
+    </div>
+    <div class="results" id="results"></div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-logo-creci">
+      <img src="https://i.postimg.cc/qvxYN53W/Chat-GPT-Image-11-de-dez-de-2025-23-59-09.png">
+    </div>
+    <div class="footer-col">
+      <h3>Contato</h3>
+      <p><strong>Lopes Corretor</strong></p>
+      <p>(73) 99984-1361</p>
+      <p>Email: lopes2lidorio@gmail.com</p>
+      <p><strong>Wellinton Lopes</strong></p>
+      <p>(73) 98165-4001</p>
+      <p>Atendimento: 8:30h às 17:30h</p>
+    </div>
+    <div class="footer-col">
+      <h3>Fale conosco</h3>
+      <a href="https://wa.me/5573999841361" class="footer-btn" target="_blank">Enviar Mensagem</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FIREBASE + LÓGICA -->
+<script type="module">
+/* Firebase SDK (Firestore) — modular */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+import { getFirestore, collection, query, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+/* === SUA CONFIGURAÇÃO FIREBASE — verifique se está correta no console Firebase === */
+const firebaseConfig = {
+  apiKey: "AIzaSyCyk84DAxEU146zRampCP-wtzjQodTfCpk",
+  authDomain: "lopes-corretor-2160b.firebaseapp.com",
+  projectId: "lopes-corretor-2160b",
+  storageBucket: "lopes-corretor-2160b.firebasestorage.app",
+  messagingSenderId: "1024463686580",
+  appId: "1:1024463686580:web:9a4a34d18c91186fa6c0e1"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* login anônimo (opcional) */
+signInAnonymously(auth).catch(()=>{/* silent */});
+
+/* DOM elements */
+const resultsEl = document.getElementById("results");
+const countTotal = document.getElementById("countTotal");
+const anoEl = document.getElementById("ano");
+if (anoEl) anoEl.textContent = new Date().getFullYear();
+
+/* state */
+let loaded = [];
+
+/* helpers */
+function choosePhoto(im) {
+  if (!im) return "https://via.placeholder.com/900x600?text=Sem+foto";
+  if (Array.isArray(im.fotos) && im.fotos.length) return im.fotos[0];
+  if (Array.isArray(im.images) && im.images.length) return im.images[0];
+  if (im.fotoPrincipal) return im.fotoPrincipal;
+  if (im.foto1) return im.foto1;
+  if (im.imagem) return im.imagem;
+  if (im.capa) return im.capa;
+  if (im.image_url) return im.image_url;
+  if (im.url) return im.url;
+  return "https://via.placeholder.com/900x600?text=Sem+foto";
+}
+
+function money(v) {
+  if (v === null || v === undefined || v === "") return "Sob consulta";
+  try {
+    const num = Number(v);
+    if (isNaN(num)) return String(v);
+    return "R$ " + num.toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits:2});
+  } catch(e){
+    return String(v);
+  }
+}
+
+function openDetalhes(id){
+  window.location.href = `detalhes.html?id=${encodeURIComponent(id)}`;
+}
+
+function escapeHtml(str) {
+  if (str === null || str === undefined) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function normalizeStr(str) {
+  return String(str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+/* render cards */
+let currentItems = [];
+function render(items){
+  resultsEl.innerHTML = "";
+  currentItems = items || [];
+  countTotal.textContent = (items && items.length) ? items.length : 0;
+
+  if (!items || items.length === 0) {
+    resultsEl.innerHTML = "<div style='color:#777;padding:18px;background:#fff;border-radius:10px'>Nenhum imóvel encontrado.</div>";
+    return;
+  }
+
+  items.forEach(it=>{
+    const id = it.id || it._id || it.ref || Math.random().toString(36).slice(2,9);
+
+    const card = document.createElement("article");
+    card.className = "property-card";
+    card.setAttribute("role","article");
+    card.dataset.id = id;
+
+    /* pick fields */
+    const titulo = it.titulo || it.nome || "Sem título";
+    const preco = (it.preco !== undefined && it.preco !== null) ? it.preco : (it.valor !== undefined ? it.valor : (it.price !== undefined ? it.price : null));
+    const tipoRaw = it.tipo || it.modalidade || it.operacao || "";
+    const tipo = String(tipoRaw).toLowerCase();
+    const categoria = it.categoria || it.tipoImovel || it.tipo_imovel || "Imóvel";
+    const endereco = it.endereco || "";
+    const cidade = it.cidade || it.municipio || "";
+    const bairro = it.bairro || "";
+    const quartos = (it.quartos !== undefined) ? it.quartos : (it.quarto !== undefined ? it.quarto : 0);
+    const banheiros = (it.banheiros !== undefined) ? it.banheiros : (it.banheiro !== undefined ? it.banheiro : 0);
+    const vagas = (it.vagas !== undefined) ? it.vagas : (it.garagem !== undefined ? it.garagem : 0);
+    const suite = (it.suite !== undefined) ? it.suite : (it.suites !== undefined ? it.suites : 0);
+    const area = it.area || it.m2 || it.area_util || null;
+
+    /* build inner html using template string (safe-escaped where feasible) */
+    const foto = escapeHtml(choosePhoto(it));
+    const tituloEsc = escapeHtml(titulo);
+    const categoriaEsc = escapeHtml(categoria);
+    const enderecoEsc = escapeHtml(endereco || bairro || cidade || "Endereço não informado");
+    const refEsc = escapeHtml(it.ref || it.referencia || id);
+
+    // Human readable tipo for badge
+    const tipoLabel = (tipo === "venda" || tipo === "sell") ? "Venda"
+                    : (tipo === "locacao" || tipo === "alugar" || tipo === "locação") ? "Locação"
+                    : (it.situacao ? escapeHtml(it.situacao) : "");
+
+    card.innerHTML = `
+      <div class="media-box">
+        <img src="${foto}" alt="Foto do imóvel: ${tituloEsc}" class="slide-img">
+        <div class="dots" aria-hidden="true"></div>
+        ${tipoLabel ? `<div class="situacao">${tipoLabel}</div>` : ""}
+      </div>
+
+      <div class="card-body">
+        <span class="categoria">${categoriaEsc}</span>
+        <h4>${tituloEsc}</h4>
+        <div class="meta">${enderecoEsc}</div>
+
+        <div class="caracteristicas">
+          <div class="item">🛏 <strong>${quartos || 0}</strong></div>
+          <div class="item">🛁 <strong>${banheiros || 0}</strong></div>
+          <div class="item">🚗 <strong>${vagas || 0}</strong></div>
+          ${suite ? `<div class="item">🚿 <strong>${escapeHtml(suite)}</strong></div>` : ""}
+          ${area ? `<span class="area-badge">${escapeHtml(area)} M²</span>` : ""}
+        </div>
+      </div>
+
+      <div class="card-bottom">
+        <div style="font-size:13px;color:#666">REF : ${refEsc}</div>
+        <div class="price">${money(preco)}</div>
+      </div>
+    `;
+
+    /* open details when clicking card */
+    card.addEventListener("click", (e)=>{
+      openDetalhes(id);
+    });
+
+    resultsEl.appendChild(card);
+
+     // iniciar carrossel se houver array de fotos no item
+    const fotosArr = Array.isArray(it.fotos) ? it.fotos : (Array.isArray(it.images) ? it.images : []);
+    if ((fotosArr.length === 0) && (it.foto1 || it.foto2 || it.foto3)) {
+      const tmp = [];
+      if (it.foto1) tmp.push(it.foto1);
+      if (it.foto2) tmp.push(it.foto2);
+      if (it.foto3) tmp.push(it.foto3);
+      if (tmp.length) iniciarCarrossel(card, tmp);
+    } else {
+      iniciarCarrossel(card, fotosArr);
+    }
+  });
+}
+/* ============================
+   CARROSSEL AUTOMÁTICO
+   ============================ */
+function iniciarCarrossel(cardEl, fotos) {
+  const imgEl = cardEl.querySelector(".slide-img");
+  const dotsEl = cardEl.querySelector(".dots");
+
+  if (!imgEl) return;
+  if (!fotos || fotos.length === 0) {
+    if (dotsEl) dotsEl.innerHTML = "";
+    return;
+  }
+
+  // criar pontinhos
+  if (dotsEl) {
+    dotsEl.innerHTML = "";
+    fotos.forEach(() => {
+      const d = document.createElement("div");
+      d.className = "dot";
+      dotsEl.appendChild(d);
+    });
+  }
+
+  const pontos = dotsEl ? dotsEl.querySelectorAll(".dot") : [];
+  let index = 0;
+  function atualizar() {
+    if (!fotos || fotos.length === 0) return;
+    imgEl.src = fotos[index];
+    // atualizar pontinhos
+    pontos.forEach((p, i) => {
+      if (i === index) {
+        p.style.transform = "scale(1.4)";
+        p.style.background = "rgba(255, 255, 255, 1)";
+      } else {
+        p.style.transform = "scale(1)";
+        p.style.background = "rgba(255, 255, 255, 0.7)";
+      }
+    });
+    index = (index + 1) % fotos.length;
+  }
+
+
+function money(v) {
+  if (v === null || v === undefined || v === "" || Number(v) === 0) {
+    return "Sob consulta"; // <-- aqui
+  }
+  try {
+    const num = Number(v);
+    if (isNaN(num)) return String(v);
+    return "R$ " + num.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  } catch(e){
+    return String(v);
+  }
+}
+
+  // iniciar com a imagem atual já definida
+  atualizar();
+  // trocar a cada 2.8s
+  const intervalId = setInterval(atualizar, 2800);
+
+  // limpar quando card removido
+  const observer = new MutationObserver(()=> {
+    if (!document.body.contains(cardEl)) {
+      clearInterval(intervalId);
+      observer.disconnect();
+    }
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+}
+
+/* LOAD from Firestore */
+async function loadAll(){
+  try {
+    const q = query(collection(db, "imoveis"), orderBy("titulo"));
+    const snap = await getDocs(q);
+    loaded = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+    // normalize numeric strings
+    loaded = loaded.map(item => {
+      if (item.preco && typeof item.preco === "string") {
+        const n = Number(item.preco.replace(/[^\d.-]+/g,"")) || item.preco;
+        item.preco = n;
+      }
+      return item;
+    });
+
+    render(loaded);
+  } catch(err){
+    console.error("Erro ao carregar imóveis:", err);
+    resultsEl.innerHTML = "<div style='color:#a00;padding:18px;background:#fff;border-radius:10px'>Erro ao carregar imóveis.</div>";
+  }
+}
+loadAll();
+
+/* search (barra) */
+document.getElementById("q").addEventListener("input", (e)=>{
+  const qv = normalizeStr(e.target.value);
+  if (!qv) return render(loaded);
+  const filtered = loaded.filter(it => {
+    const combined = (it.titulo || "") + " " + (it.cidade || "") + " " + (it.endereco || "") + " " + (it.ref || it.referencia || "");
+    return normalizeStr(combined).includes(qv);
+  });
+  render(filtered);
+});
+
+/* filtros */
+document.getElementById("btnApply").addEventListener("click", ()=>{
+  const tipoFilter = (document.getElementById("tipo").value || "").toLowerCase();
+  const cidadeFilter = (document.getElementById("cidade").value || "").toLowerCase();
+  const valorRaw = document.getElementById("valor").value || "";
+  const valorMax = valorRaw ? Number(valorRaw) : null;
+  const categoriaFilter = (document.getElementById("categoria").value || "").toLowerCase();
+
+  let filtered = loaded.slice();
+
+  if (tipoFilter) {
+    filtered = filtered.filter(it => ((String(it.tipo || it.modalidade || it.operacao || "")).toLowerCase() === tipoFilter));
+  }
+  if (cidadeFilter) {
+    filtered = filtered.filter(it => {
+      const c = (it.cidade || "").toString().toLowerCase();
+      const b = (it.bairro || "").toString().toLowerCase();
+      return c.includes(cidadeFilter) || b.includes(cidadeFilter);
+    });
+  }
+  if (valorMax !== null) {
+    filtered = filtered.filter(it => {
+      const p = Number(it.preco) || Number(it.valor) || 0;
+      return p <= valorMax;
+    });
+  }
+  if (categoriaFilter) {
+    filtered = filtered.filter(it => ((String(it.categoria || it.tipoImovel || "")).toLowerCase() === categoriaFilter));
+  }
+
+  render(filtered);
+});
+
+const menuToggle = document.getElementById("menuToggle");
+const sideMenu = document.getElementById("sideMenu");
+const menuOverlay = document.getElementById("menuOverlay");
+
+menuToggle.addEventListener("click", () => {
+  sideMenu.classList.toggle("show");
+  menuOverlay.classList.toggle("show");
+  document.body.style.overflow = sideMenu.classList.contains("show") ? "hidden" : "auto";
+});
+
+menuOverlay.addEventListener("click", () => {
+  sideMenu.classList.remove("show");
+  menuOverlay.classList.remove("show");
+  document.body.style.overflow = "auto";
+});
+
+sideMenu.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    sideMenu.classList.remove("show");
+    menuOverlay.classList.remove("show");
+    document.body.style.overflow = "auto";
+  });
+});
+
+
+
+</script>
+
+
+</body>
+</html>
